@@ -337,6 +337,12 @@ PDB_REFERENCE = {
     "blatem": {"pdb_id": "1BTL", "caption": "TEM-1 beta-lactamase — PDB 1BTL"},
     "blandm": {"pdb_id": "3SPU", "caption": "NDM-1 metallo-beta-lactamase — PDB 3SPU"},
     "blactxm": {"pdb_id": "4HBU", "caption": "CTX-M-15 beta-lactamase — PDB 4HBU"},
+    # The training table's actual gene columns (see rebuild_training_table.py)
+    # come from BV-BRC without a "bla" prefix, e.g. "TEM-1", "NDM-1", "CTX-M-15"
+    # — add bare keys too, or find_pdb_reference() never matches real gene names.
+    "tem": {"pdb_id": "1BTL", "caption": "TEM-1 beta-lactamase — PDB 1BTL"},
+    "ndm": {"pdb_id": "3SPU", "caption": "NDM-1 metallo-beta-lactamase — PDB 3SPU"},
+    "ctxm": {"pdb_id": "4HBU", "caption": "CTX-M-15 beta-lactamase — PDB 4HBU"},
 }
 
 
@@ -509,7 +515,7 @@ st.subheader("1. Choose a sample")
 
 input_mode = st.radio(
     "How do you want to provide the sample?",
-    [RECOMMENDED_LABEL, BROWSE_LABEL, PASTE_LABEL],
+    [PASTE_LABEL,RECOMMENDED_LABEL, BROWSE_LABEL],
     horizontal=True,
     label_visibility="collapsed",
 )

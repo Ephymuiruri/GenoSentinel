@@ -16,8 +16,24 @@ from dotenv import load_dotenv
 
 load_dotenv(".env.local")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+# Streamlit Cloud has no .env.local file — secrets are injected via
+# st.secrets instead (set in the app's dashboard under Settings > Secrets).
+# Only fall back to it if the env var route found nothing, and only if
+# streamlit is actually available (it always is when this runs as the app,
+# but not necessarily for standalone/CLI use of this module).
 if not OPENAI_API_KEY:
-    raise RuntimeError("OPENAI_API_KEY not set — check .env.local")
+    try:
+        import streamlit as st
+        OPENAI_API_KEY = st.secrets.get("OPENAI_API_KEY")
+    except (ImportError, FileNotFoundError):
+        pass
+
+if not OPENAI_API_KEY:
+    raise RuntimeError(
+        "OPENAI_API_KEY not set — check .env.local locally, or Settings > "
+        "Secrets on Streamlit Cloud"
+    )
 client = OpenAI(api_key=OPENAI_API_KEY)
 
 MODEL_NAME = "gpt-4o-mini"  # cheap + fast; swap if your credits give access to something else

@@ -23,8 +23,12 @@ report.xml
 # IDE
 .vscode/
 
-# Generated / fetched data
-data/
+# Generated / fetched data — raw/intermediate fetches are large and
+# regenerable via fetch_*.py + rebuild_training_table.py, so they're excluded.
+# training_table_with_all_genes.csv IS committed (see the negated pattern
+# below) — app.py reads it directly at runtime and needs it present on deploy.
+data/*
+!data/training_table_with_all_genes.csv
 
 # OS
 .DS_Store
