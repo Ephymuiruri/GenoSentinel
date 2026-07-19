@@ -1,0 +1,17 @@
+joblib==1.5.3
+narwhals==2.24.0
+numpy==2.5.1
+openai==2.46.0
+pandas==3.0.3
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.2
+scikit-learn==1.9.0
+scipy==1.18.0
+six==1.17.0
+streamlit==1.59.2
+threadpoolctl==3.6.0
+
+# Testing
+pytest==9.1.1
+pytest-mock==3.15.1
+pytest-cov==7.1.0
